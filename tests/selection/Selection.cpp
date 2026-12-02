@@ -432,3 +432,89 @@ TEST_F(CSelectionTest, adjustIsIgnoredWhenItCantBeChanged) {
     m_selection.adjust({100, 200, 50, 50});
     expectBox({100, 200, 200, 300});
 }
+
+TEST_F(CSelectionTest, clickBetweenScreensSelectsNothing) {
+    // inside the layout, but above the left screen
+    drag({500, 50}, {500, 50});
+    EXPECT_FALSE(m_selection.box());
+}
+
+TEST_F(CSelectionTest, pushToTheEdges) {
+    m_selection.select({100, 200, 200, 100});
+
+    m_selection.push({1, 0});
+    expectBox({1720, 200, 200, 100});
+
+    m_selection.push({0, 1});
+    expectBox({1720, 1080, 200, 100});
+
+    m_selection.push({-1, 0});
+    expectBox({0, 1080, 200, 100});
+
+    m_selection.push({0, -1});
+    expectBox({0, 100, 200, 100});
+}
+
+TEST_F(CSelectionTest, pushOntoTheNextScreen) {
+    m_selection.select({1720, 200, 200, 100});
+
+    m_selection.push({1, 0});
+    expectBox({1920, 200, 200, 100});
+
+    m_selection.push({-1, 0});
+    expectBox({1720, 200, 200, 100});
+}
+
+TEST_F(CSelectionTest, pushOntoTheNextScreenKeepsItInside) {
+    // lower than the bottom of the left screen
+    m_selection.select({1920, 1600, 200, 100});
+
+    m_selection.push({-1, 0});
+    expectBox({1720, 1080, 200, 100});
+}
+
+TEST_F(CSelectionTest, pushWithoutANextScreen) {
+    m_selection.select({3000, 200, 200, 100});
+    m_selection.push({1, 0});
+    expectBox({3000, 200, 200, 100});
+
+    // the right screen's middle is lower, so it's not above
+    m_selection.select({0, 100, 200, 100});
+    m_selection.push({0, -1});
+    expectBox({0, 100, 200, 100});
+}
+
+TEST_F(CSelectionTest, pushOntoATooSmallScreen) {
+    // taller than the left screen
+    m_selection.select({1920, 0, 200, 1500});
+    m_selection.push({-1, 0});
+    expectBox({1920, 0, 200, 1500});
+}
+
+TEST_F(CSelectionTest, pushPullsItBackOntoItsScreen) {
+    // its middle is on the left screen, but it sticks out past its right edge
+    m_selection.select({1000, 200, 1500, 100});
+    m_selection.push({1, 0});
+    expectBox({420, 200, 1500, 100});
+}
+
+TEST_F(CSelectionTest, pushStaysWhenItWouldLeaveTheLayout) {
+    // its middle is on the right screen, which it's wider than
+    m_selection.select({1000, 0, 2000, 100});
+    m_selection.push({-1, 0});
+    expectBox({1000, 0, 2000, 100});
+}
+
+TEST_F(CSelectionTest, pushIsIgnoredWhenItCantBeChanged) {
+    m_selection.push({1, 0});
+    EXPECT_FALSE(m_selection.box());
+
+    drag({500, 500}, {500, 500});
+    m_selection.push({1, 0});
+    expectBox(LEFT_SCREEN);
+
+    m_selection.press({100, 200});
+    m_selection.move({300, 500});
+    m_selection.push({1, 0});
+    expectBox({100, 200, 200, 300});
+}

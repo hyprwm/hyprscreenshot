@@ -54,6 +54,9 @@ class CSelection {
     // ignored while dragging, on whole screens, and if it doesn't fit
     void adjust(const Hyprutils::Math::CBox& box);
 
+    // send the selection to the edge of a screen, or onto the next screen if it's already at the edge
+    void push(const Hyprutils::Math::Vector2D& dir);
+
     struct {
         Hyprutils::Signal::CSignalT<> changed;
     } m_events;
@@ -73,6 +76,8 @@ class CSelection {
     void                                 resizeTo(const Hyprutils::Math::Vector2D& pos, bool constrained);
     Hyprutils::Math::Vector2D            constrain(const Hyprutils::Math::Vector2D& corner) const;
     void                                 selectScreenAt(const Hyprutils::Math::Vector2D& pos);
+    std::optional<Hyprutils::Math::CBox> screenAt(const Hyprutils::Math::Vector2D& pos) const;
+    std::optional<Hyprutils::Math::CBox> screenBeyond(const Hyprutils::Math::CBox& screen, const Hyprutils::Math::Vector2D& dir) const;
 
     std::vector<Hyprutils::Math::CBox>   m_screens;
     Hyprutils::Math::CBox                m_bounds;

@@ -163,15 +163,36 @@ void COverlay::initInput() {
     m_image->setMouseLeave([this] { onRelease(); });
 }
 
+static bool isMovementKey(uint32_t key) {
+    switch (key) {
+        case XKB_KEY_h:
+        case XKB_KEY_j:
+        case XKB_KEY_k:
+        case XKB_KEY_l:
+        case XKB_KEY_Left:
+        case XKB_KEY_Right:
+        case XKB_KEY_Up:
+        case XKB_KEY_Down: return true;
+        default: return false;
+    }
+}
+
 void COverlay::onKey(const Input::SKeyboardKeyEvent& event) {
     // caps lock, too
     const auto KEY   = xkb_keysym_to_lower(event.xkbKeysym);
     const bool SHIFT = event.modMask & Input::HT_MODIFIER_SHIFT;
+    const bool CTRL  = event.modMask & Input::HT_MODIFIER_CTRL;
 
-    if ((event.modMask & Input::HT_MODIFIER_CTRL) && onShortcut(KEY, SHIFT))
+    const int  FASTPX = 50;
+
+    if (CTRL && onShortcut(KEY, SHIFT))
+        return;
+
+    if (CTRL && !isMovementKey(KEY))
         return;
 
     switch (KEY) {
+        case XKB_KEY_q:
         case XKB_KEY_Escape:
             if (closeSettings())
                 break;
@@ -185,10 +206,39 @@ void COverlay::onKey(const Input::SKeyboardKeyEvent& event) {
         case XKB_KEY_Return:
         case XKB_KEY_KP_Enter: triggerAction(m_actions.back()); break;
         case XKB_KEY_space: m_selection->setCarried(true); break;
-        case XKB_KEY_Left: onArrow({-1, 0}, SHIFT); break;
-        case XKB_KEY_Right: onArrow({1, 0}, SHIFT); break;
-        case XKB_KEY_Up: onArrow({0, -1}, SHIFT); break;
-        case XKB_KEY_Down: onArrow({0, 1}, SHIFT); break;
+
+        // movement
+        case XKB_KEY_h:
+        case XKB_KEY_Left: onArrow({CTRL ? -FASTPX : -1, 0}, SHIFT); break;
+        case XKB_KEY_l:
+        case XKB_KEY_Right: onArrow({CTRL ? FASTPX : 1, 0}, SHIFT); break;
+        case XKB_KEY_k:
+        case XKB_KEY_Up: onArrow({0, CTRL ? -FASTPX : -1}, SHIFT); break;
+        case XKB_KEY_j:
+        case XKB_KEY_Down: onArrow({0, CTRL ? FASTPX : 1}, SHIFT); break;
+
+        // common vim keys
+        case XKB_KEY_y: triggerAction(TOOLBAR_ACTION_COPY); break;
+        case XKB_KEY_w: triggerAction(TOOLBAR_ACTION_SAVE); break;
+        case XKB_KEY_u: m_annotations->undo(); break;
+        case XKB_KEY_r: m_annotations->redo(); break;
+        case XKB_KEY_g: m_selection->push({0, SHIFT ? 1 : -1}); break;
+        case XKB_KEY_dollar: m_selection->push({1, 0}); break;
+        case XKB_KEY_asciicircum:
+        case XKB_KEY_underscore: m_selection->push({-1, 0}); break;
+        case XKB_KEY_a: m_selection->selectScreen(m_capture.box.middle()); break;
+
+        case XKB_KEY_o: {           // uses selectScreen since that gets the correct screen
+            if (m_selection->box()) // don't change an already created box
+                break;
+            m_selection->selectScreen(m_capture.box.middle());
+            if (const auto SCREEN = m_selection->box()) {
+                const Vector2D SIZE = {500, 500};
+                m_selection->select(CBox(SCREEN->middle() - SIZE / 2.0, SIZE));
+            }
+            break;
+        }
+
         default:
             // some layouts need shift for these
             if (const auto INDEX = toolIndexFor(KEY); INDEX && barsVisible())

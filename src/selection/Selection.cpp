@@ -16,6 +16,7 @@ using namespace Hyprutils::Memory;
 constexpr double DRAG_THRESHOLD = 5;
 constexpr double MIN_SIZE       = 1;
 constexpr double HANDLE_SIZE    = 8;
+constexpr double PUSH_TOLERANCE = 0.5;
 
 void             CSelection::setScreens(std::vector<CBox>&& screens) {
     m_screens = std::move(screens);
@@ -256,7 +257,61 @@ void CSelection::moveTo(const Vector2D& pos) {
 }
 
 void CSelection::selectScreenAt(const Vector2D& pos) {
-    const auto IT = std::ranges::find_if(m_screens, [&pos](const auto& s) { return s.containsPoint(pos); });
-    if (IT != m_screens.end())
+    const auto IT = screenAt(pos);
+    if (IT)
         m_box = *IT;
+}
+
+std::optional<CBox> CSelection::screenAt(const Vector2D& pos) const {
+    const auto IT = std::ranges::find_if(m_screens, [&pos](const auto& s) { return s.containsPoint(pos); });
+    return IT == m_screens.end() ? std::nullopt : std::optional{*IT};
+}
+
+// the nearest one whose middle is that way
+std::optional<CBox> CSelection::screenBeyond(const CBox& screen, const Vector2D& dir) const {
+    std::optional<CBox> nearest;
+
+    for (const auto& s : m_screens) {
+        const auto D = s.middle() - screen.middle();
+        if ((dir.x && D.x * dir.x <= 0) || (dir.y && D.y * dir.y <= 0))
+            continue;
+
+        if (!nearest || s.middle().distance(screen.middle()) < nearest->middle().distance(screen.middle()))
+            nearest = s;
+    }
+
+    return nearest;
+}
+
+// against the edges of the screen that dir points to
+static CBox pushedInto(CBox box, const CBox& screen, const Vector2D& dir) {
+    if (dir.x)
+        box.x = dir.x > 0 ? screen.x + screen.w - box.w : screen.x;
+    if (dir.y)
+        box.y = dir.y > 0 ? screen.y + screen.h - box.h : screen.y;
+    return box;
+}
+
+void CSelection::push(const Vector2D& dir) {
+    if (!m_box || wholeScreen() || m_drag.mode != DRAG_NONE)
+        return;
+
+    const auto SCREEN = screenAt(m_box->middle());
+    if (!SCREEN)
+        return;
+
+    if (const auto PUSHED = pushedInto(*m_box, *SCREEN, dir); PUSHED.pos().distance(m_box->pos()) > PUSH_TOLERANCE) {
+        adjust(PUSHED);
+        return;
+    }
+
+    const auto NEXT = screenBeyond(*SCREEN, dir);
+    if (!NEXT || m_box->w > NEXT->w || m_box->h > NEXT->h)
+        return;
+
+    // in from the side it came from, kept inside on the other axis
+    CBox box = *m_box;
+    box.x    = std::clamp(box.x, NEXT->x, NEXT->x + NEXT->w - box.w);
+    box.y    = std::clamp(box.y, NEXT->y, NEXT->y + NEXT->h - box.h);
+    adjust(pushedInto(box, *NEXT, -dir));
 }
