@@ -60,8 +60,8 @@ I18n::CEngine::CEngine(const std::string& locale) : m_locale(locale) {
     m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_COPIED, "Kopiert!");
     m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_DONE, "Fertig!");
     m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_FAILED, "Aufnahme fehlgeschlagen");
-    m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_STILL_COPIED, "Wurde dennoch kopiert");
-    m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_STILL_SAVED, "Wurde dennoch gespeichert: {path}");
+    m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_STILL_COPIED, "Es wurde aber kopiert");
+    m_engine.registerEntry("de_DE", TXT_KEY_NOTIF_STILL_SAVED, "Es wurde aber gespeichert: {path}");
 
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_BACKEND, "Backend konnte nicht erstellt werden");
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_NO_OUTPUTS, "Kein Bildschirm konnte aufgenommen werden");
@@ -72,7 +72,7 @@ I18n::CEngine::CEngine(const std::string& locale) : m_locale(locale) {
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_COPY, "Bild konnte nicht kopiert werden: {error}");
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_COPY_TEXT, "Text konnte nicht kopiert werden: {error}");
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_SAVE, "Bild konnte nicht gespeichert werden: {error}");
-    m_engine.registerEntry("de_DE", TXT_KEY_ERROR_STDOUT, "Bild konnte nicht nach stdout geschrieben werden: {error}");
+    m_engine.registerEntry("de_DE", TXT_KEY_ERROR_STDOUT, "Bild konnte nicht in den stdout geschrieben werden: {error}");
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_OCR, "Text konnte nicht erkannt werden: {error}");
 
     // en_US (English)
