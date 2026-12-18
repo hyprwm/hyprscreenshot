@@ -6,7 +6,41 @@ constexpr const char* FALLBACK_LOCALE = "en_US";
 
 I18n::CEngine::CEngine(const std::string& locale) : m_locale(locale) {
     m_engine.setFallbackLocale(FALLBACK_LOCALE);
-    
+
+    // de_CH (Swiss German)
+    m_engine.registerEntry("de_CH", TXT_KEY_TOOLBAR_COPY, "Kopiere");
+    m_engine.registerEntry("de_CH", TXT_KEY_TOOLBAR_SAVE, "Spichere");
+    m_engine.registerEntry("de_CH", TXT_KEY_TOOLBAR_COPY_AND_SAVE, "Kopiere ond spichere");
+    m_engine.registerEntry("de_CH", TXT_KEY_TOOLBAR_DONE, "Fertig");
+
+    m_engine.registerEntry("de_CH", TXT_KEY_OCR_NO_TEXT, "Kei text gfonde");
+
+    m_engine.registerEntry("de_CH", TXT_KEY_SETTINGS_ROUNDING, "Abgrondeti Egge");
+    m_engine.registerEntry("de_CH", TXT_KEY_SETTINGS_SHADOW, "Schatte");
+    m_engine.registerEntry("de_CH", TXT_KEY_SETTINGS_NOTIFY, "Benochrichtigung");
+    m_engine.registerEntry("de_CH", TXT_KEY_SETTINGS_OCR, "Texterkönnig");
+    m_engine.registerEntry("de_CH", TXT_KEY_SETTINGS_NO_LANGUAGES, "Kei sproche installiert");
+
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_SAVED_AND_COPIED, "Gspicheret & kopiert!");
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_SAVED, "Gspicheret!");
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_COPIED, "Kopiert!");
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_DONE, "Fertig!");
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_FAILED, "Screenshot fählgschlage");
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_STILL_COPIED, "Es esch aber kopiert worde");
+    m_engine.registerEntry("de_CH", TXT_KEY_NOTIF_STILL_SAVED, "Es esch aber gspicheret worde: {path}");
+
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_BACKEND, "S backend hed ned chönne erstellt wärde");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_NO_OUTPUTS, "Kei output hed chönne uufgno wärde");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_LAYER, "En layer hed ned chönne göffnet wärde. Onderstötzt din Compositor layer-shell?");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_TARGET, "Screenshot hed ned chönne gmacht wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_COMPOSE, "Beld hed ned chönne gmacht wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_ENCODE, "Beld hed ned chönne kodiert wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_COPY, "Beld hed ned chönne kopiert wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_COPY_TEXT, "Text hed ned chönne kopiert wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_SAVE, "Beld hed ned chönne gspicheret wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_STDOUT, "Beld hed ned chönne i stdout gscherbe wärde: {error}");
+    m_engine.registerEntry("de_CH", TXT_KEY_ERROR_OCR, "Text hed ned chönne erkönnt wärde: {error}");
+
     // de_DE (German)
     m_engine.registerEntry("de_DE", TXT_KEY_TOOLBAR_COPY, "Kopieren");
     m_engine.registerEntry("de_DE", TXT_KEY_TOOLBAR_SAVE, "Speichern");
@@ -40,7 +74,7 @@ I18n::CEngine::CEngine(const std::string& locale) : m_locale(locale) {
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_SAVE, "Bild konnte nicht gespeichert werden: {error}");
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_STDOUT, "Bild konnte nicht nach stdout geschrieben werden: {error}");
     m_engine.registerEntry("de_DE", TXT_KEY_ERROR_OCR, "Text konnte nicht erkannt werden: {error}");
-    
+
     // en_US (English)
     m_engine.registerEntry("en_US", TXT_KEY_TOOLBAR_COPY, "Copy");
     m_engine.registerEntry("en_US", TXT_KEY_TOOLBAR_SAVE, "Save");
