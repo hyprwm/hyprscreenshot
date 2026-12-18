@@ -75,6 +75,40 @@ I18n::CEngine::CEngine(const std::string& locale) : m_locale(locale) {
     m_engine.registerEntry("fr_FR", TXT_KEY_ERROR_STDOUT, "Impossible d'écrire l'image sur la sortie standard : {error}");
     m_engine.registerEntry("fr_FR", TXT_KEY_ERROR_OCR, "Impossible de reconnaître le texte : {error}");
 
+    // it_IT (Italian)
+    m_engine.registerEntry("it_IT", TXT_KEY_TOOLBAR_COPY, "Copia");
+    m_engine.registerEntry("it_IT", TXT_KEY_TOOLBAR_SAVE, "Salva");
+    m_engine.registerEntry("it_IT", TXT_KEY_TOOLBAR_COPY_AND_SAVE, "Copia e Salva");
+    m_engine.registerEntry("it_IT", TXT_KEY_TOOLBAR_DONE, "Fatto");
+
+    m_engine.registerEntry("it_IT", TXT_KEY_OCR_NO_TEXT, "Nessun testo trovato");
+
+    m_engine.registerEntry("it_IT", TXT_KEY_SETTINGS_ROUNDING, "Angoli arrotondati");
+    m_engine.registerEntry("it_IT", TXT_KEY_SETTINGS_SHADOW, "Ombra");
+    m_engine.registerEntry("it_IT", TXT_KEY_SETTINGS_NOTIFY, "Notifica");
+    m_engine.registerEntry("it_IT", TXT_KEY_SETTINGS_OCR, "Riconoscimento del testo");
+    m_engine.registerEntry("it_IT", TXT_KEY_SETTINGS_NO_LANGUAGES, "Nessuna lingua installata");
+
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_SAVED_AND_COPIED, "Salvato & Copiato!");
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_SAVED, "Salvato!");
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_COPIED, "Copiato!");
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_DONE, "Fatto!");
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_FAILED, "Cattura fallita");
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_STILL_COPIED, "Tuttavia, è stato copiato");
+    m_engine.registerEntry("it_IT", TXT_KEY_NOTIF_STILL_SAVED, "Tuttavia, è stato salvato: {path}");
+
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_BACKEND, "Impossibile creare il backend");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_NO_OUTPUTS, "Impossibile catturare alcuno schermo");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_LAYER, "Impossibile aprire il layer. Il tuo compositor supporta layer-shell?");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_TARGET, "Impossibile catturare: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_COMPOSE, "Impossibile creare l'immagine: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_ENCODE, "Impossibile codificare l'immagine: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_COPY, "Impossibile copiare l'immagine: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_COPY_TEXT, "Impossibile copiare il testo: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_SAVE, "Impossibile salvare l'immagine: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_STDOUT, "Impossibile scrivere l'immagine in stdout: {error}");
+    m_engine.registerEntry("it_IT", TXT_KEY_ERROR_OCR, "Impossibile riconoscere il testo: {error}");
+
     // ja_JP (Japanese)
     m_engine.registerEntry("ja_JP", TXT_KEY_TOOLBAR_COPY, "コピー");
     m_engine.registerEntry("ja_JP", TXT_KEY_TOOLBAR_SAVE, "保存");
